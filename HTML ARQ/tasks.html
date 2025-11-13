@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GETAJU · Tareas</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="logo"><span class="logo-badge" aria-hidden="true"></span><span>GETAJU</span></div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="tasks.html" aria-current="page">Tareas</a>
+        <a href="calendar.html">Calendario</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container tasks-page">
+    <section class="section">
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn primary" id="addTaskBtn">Nueva Tarea</button>
+          <select id="filterState" aria-label="Estado">
+            <option value="all">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en_progreso">En progreso</option>
+            <option value="completada">Completada</option>
+          </select>
+          <select id="filterPriority" aria-label="Prioridad">
+            <option value="all">Todas las prioridades</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </div>
+        <div class="right">
+          <input type="text" id="searchInput" placeholder="Buscar por título o nota…">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <table class="table" aria-describedby="tabla-desc">
+        <caption id="tabla-desc" class="hidden">Lista de tareas</caption>
+        <thead>
+          <tr>
+            <th>Tarea</th>
+            <th>Nota</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="taskTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <dialog id="taskModal" class="modal">
+    <form method="dialog">
+      <div class="modal__header">
+        <h3>Nueva tarea</h3>
+        <button class="btn small ghost" value="cancel">Cerrar</button>
+      </div>
+      <div class="modal__body">
+        <div class="row">
+          <input type="text" id="taskTitle" placeholder="Título (obligatorio)" required>
+        </div>
+        <div class="row">
+          <textarea id="taskDesc" placeholder="Nota / recordatorio (opcional)" rows="3"></textarea>
+        </div>
+        <div class="row">
+          <input type="date" id="taskDate">
+        </div>
+        <div class="row">
+          <select id="taskPriority">
+            <option value="alta">Alta</option>
+            <option value="media" selected>Media</option>
+            <option value="baja">Baja</option>
+          </select>
+          <select id="taskState">
+            <option value="pendiente" selected>Pendiente</option>
+            <option value="en_progreso">En progreso</option>
+            <option value="completada">Completada</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn ghost" value="cancel">Cancelar</button>
+        <button class="btn success" id="saveTaskBtn" value="default">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/tasks.js" defer></script>
+</body>
+</html>

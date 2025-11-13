@@ -1,0 +1,3 @@
+.btn.success{ background: linear-gradient(90deg, var(--success), #3dd6a2); border-color: transparent;}
+.btn.warn{ background: linear-gradient(90deg, var(--warn), #ffd166); border-color: transparent;}
+.btn.danger{ background: linear-gradient(90deg, var(--danger), #ff6b6b); border-color: transparent;}

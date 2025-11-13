@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GETAJU · Calendario</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="logo"><span class="logo-badge" aria-hidden="true"></span><span>GETAJU</span></div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="tasks.html">Tareas</a>
+        <a href="calendar.html" aria-current="page">Calendario</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 👇 Clase 'calendar-page' para aislar estilos del calendario -->
+  <main class="container calendar-page">
+    <section class="section">
+      <div id="calendarGrid" class="calendar__grid" role="grid" aria-label="Calendario mensual"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>Atajos (próx): ← → para cambiar de mes</small>
+  </footer>
+
+  <script src="assets/js/calendar.js" defer></script>
+</body>
+</html>
